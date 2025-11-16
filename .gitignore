@@ -1,0 +1,55 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# IDE and Editor Files
+.project
+.classpath
+.settings/
+*.bak
+*.tmp
+.history/
+
+# Dependency and Build Directories
+node_modules/
+bower_components/
+vendor/
+composer.lock
+
+# Environment and Configuration
+.env
+.env.local
+.env.*.local
+config/database.php
+
+# Logs and Temporary Files
+*.log
+logs/
+tmp/
+temp/
+cache/
+*.cache
+
+# OS-specific
+.AppleDouble
+.LSOverride
+._*
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+
+# Compiled and Minified Files (if sourced from build)
+# Note: Keep vendor files as they may be necessary for production
+
+# User-specific
+.DS_Store
+Thumbs.db
