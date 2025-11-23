@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+<!--
+  File: index.php
+  Purpose: Public landing page / marketing page for the UMS-SP application.
+  Notes: Includes vendor CSS (Bootstrap, Font Awesome) and simple frontend
+  styles. This file is primarily presentational — server-side logic belongs
+  in separate include files or controllers.
+-->
 <html lang="en">
 
 <head>

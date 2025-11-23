@@ -1,3 +1,4 @@
+ <!-- Topbar include: displays user info and quick links. Expects session data to be available. -->
  <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
 
                     <!-- Sidebar Toggle (Topbar) -->

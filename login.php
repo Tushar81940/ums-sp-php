@@ -1,22 +1,33 @@
 <?php
+// login.php
+// Purpose: Authenticate users and start a session on success.
+// Notes:
+// - This file currently uses a stored procedure `sp_userlogin` which should
+//   validate credentials server-side. Be careful with concatenated SQL —
+//   prefer prepared statements or parameterized calls to avoid injection.
+// - Passwords are hashed with MD5 here; MD5 is not secure. Consider using
+//   `password_hash()` / `password_verify()` with bcrypt/argon2 for production.
+
 session_start();
 include('includes/config.php');
-if(isset($_POST['login']))
-{
-  $email=$_POST['emailid'];
-  $password=md5($_POST['loginpassword']);
-  $query=mysqli_query($con,"call sp_userlogin('$email','$password')");
-$num=mysqli_fetch_array($query);
-if($num>0)
-{
-$_SESSION['uid']=$num['id'];
-$_SESSION['fname']=$num['FirstName'];
-header("location:welcome.php");
-}
-else
-{
-echo "<script>alert('Invalid  login details');</script>";
-}
+if (isset($_POST['login'])) {
+    $email = $_POST['emailid'];
+    // Avoid relying solely on MD5 — migrate to stronger hashing algorithms.
+    $password = md5($_POST['loginpassword']);
+
+    // NOTE: the stored procedure call is application-specific. If possible,
+    // use parameterized queries or prepared statements instead of embedding
+    // variables directly into the query string.
+    $query = mysqli_query($con, "call sp_userlogin('$email','$password')");
+    $num = mysqli_fetch_array($query);
+    if ($num > 0) {
+        // Store minimal session data. Avoid storing sensitive values.
+        $_SESSION['uid'] = $num['id'];
+        $_SESSION['fname'] = $num['FirstName'];
+        header("location:welcome.php");
+    } else {
+        echo "<script>alert('Invalid login details');</script>";
+    }
 }
 ?>
 <!DOCTYPE html>
